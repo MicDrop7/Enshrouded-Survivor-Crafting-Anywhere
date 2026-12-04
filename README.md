@@ -1,8 +1,13 @@
 # Survivor Crafting Anywhere
 
-**Version 1.0.2** · Ultimate ASI Loader plugin · Download: [survivor-crafting-anywhere-1.0.2.zip](survivor-crafting-anywhere-1.0.2.zip)
-(or from [Releases](https://github.com/MicDrop7/Enshrouded-Survivor-Crafting-Anywhere/releases/tag/v1.0.2)) ·
+**Version 1.0.3** · Ultimate ASI Loader plugin · Download: [survivor-crafting-anywhere-1.0.3.zip](survivor-crafting-anywhere-1.0.3.zip)
+(or from [Releases](https://github.com/MicDrop7/Enshrouded-Survivor-Crafting-Anywhere/releases/tag/v1.0.3)) ·
 Older: [1.0.0](survivor-crafting-anywhere-1.0.0.zip)
+
+## What's new in 1.0.3
+
+- Works with game patch 1.0.2.x. With 1.0.2, F5 did nothing and the log showed "doCraftingMenu not found".
+- Update by replacing `Scripts\SurvivorCraftingAnywhere.asi`. Keep your ini: there are no new settings.
 
 ## What's new in 1.0.2
 

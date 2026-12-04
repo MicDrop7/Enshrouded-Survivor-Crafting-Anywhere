@@ -1,5 +1,9 @@
-SURVIVOR CRAFTING ANYWHERE 1.0.2  (Ultimate ASI Loader plugin)
+SURVIVOR CRAFTING ANYWHERE 1.0.3  (Ultimate ASI Loader plugin)
 ==============================================================
+
+What's new in 1.0.3
+  - Works with game patch 1.0.2.x. With the earlier version the menu did not
+    open and the log showed "doCraftingMenu not found".
 
 What's new in 1.0.2
   - Works when another mod or mod loader (for example Kiln) has already hooked
