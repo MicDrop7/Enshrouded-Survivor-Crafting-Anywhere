@@ -1,5 +1,13 @@
-SURVIVOR CRAFTING ANYWHERE 1.0.3  (Ultimate ASI Loader plugin)
-==============================================================
+SURVIVOR CRAFTING ANYWHERE 1.0.4  (Ultimate ASI Loader or ShroudForge plugin)
+=============================================================================
+
+What's new in 1.0.4
+  - The log no longer fills up with the same line ("survivor map found") in
+    solo and hosted games. 1.0.3 could write about 100,000 lines (8 MB) per run.
+  - New setting writeLog=false turns the log off (see Settings).
+  - Works with the ShroudForge mod loader: a separate download,
+    survivor-crafting-anywhere-shroudforge-1.0.4.zip. See INSTALL - with
+    ShroudForge.
 
 What's new in 1.0.3
   - Works with game patch 1.0.2.x. With the earlier version the menu did not
@@ -43,7 +51,8 @@ How crafting works
     because the Barber changes appearance and does not craft.
 
 Requirements
-  Ultimate ASI Loader by ThirteenAG (x64):
+  Ultimate ASI Loader by ThirteenAG (x64), or ShroudForge (see INSTALL - with
+  ShroudForge):
     https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases
   Put its dll (dinput8.dll, or winmm.dll) next to enshrouded.exe. Many mods
   use it, so you may already have it: check for a "Scripts" folder next to
@@ -60,6 +69,24 @@ INSTALL
   Only you need it. The server or host does not need the mod (tested on a
   dedicated server).
 
+INSTALL - with ShroudForge
+  ShroudForge installs its own dinput8.dll and winmm.dll, which replace the
+  Ultimate ASI Loader, so Scripts\SurvivorCraftingAnywhere.asi does not load
+  with it (renaming the loader does not help). Use
+  survivor-crafting-anywhere-shroudforge-1.0.4.zip instead and extract it into
+  the game folder, so that you have:
+       ...\Enshrouded\mods\SurvivorCraftingAnywhere\SurvivorCraftingAnywhere.dll
+       ...\Enshrouded\mods\SurvivorCraftingAnywhere\native-plugin.ini
+       ...\Enshrouded\mods\SurvivorCraftingAnywhere\SurvivorCraftingAnywhere.ini
+  native-plugin.ini tells ShroudForge to load the DLL. The ini, the log and
+  SurvivorCraftingAnywhere-last.txt are in that folder instead of Scripts.
+  If you used the mod before, copy your ini from Scripts over the new one and
+  delete the files listed under UNINSTALLING from Scripts.
+  ShroudForge's log (shroudforge\logs\shroudforge-client.log) then says
+  "Native DLL loaded ... survivorcraftinganywhere.dll". If ShroudForge's DLL
+  Manager asks you to allow SurvivorCraftingAnywhere.dll, allow it and restart
+  the game.
+
 CHANGE THE KEY
   Open Scripts\SurvivorCraftingAnywhere.ini with Notepad and change the line
     menuKey=F5
@@ -68,8 +95,9 @@ CHANGE THE KEY
   already use. Restart the game after a change.
 
 CHECK IT WORKED
-  If F5 does nothing, open Scripts\survivor-crafting-anywhere.log (next to
-  the ini; the last 5 runs are kept as .1.log to .5.log).
+  If F5 does nothing, open survivor-crafting-anywhere.log next to the ini
+  (Scripts, or mods\SurvivorCraftingAnywhere with ShroudForge; the last 5
+  runs are kept as .1.log to .5.log).
   The first lines should end with:
     ready (menu key F5, ...)
   "NOT fully ready" or "ERROR" lines mean a game update changed something and
@@ -82,15 +110,19 @@ Settings (SurvivorCraftingAnywhere.ini)
   menuKey            key that opens / closes the menu (default F5)
   allowOutsideBase   true = the menu also opens outside bases (default false)
   diagnostics        true = write survivors, tab switches and crafts to the log
+  writeLog           false = no log file (default true; turn it back on to
+                     report a problem)
   dumpKey            troubleshooting: key that writes the survivor list to the log
 
 Compatibility
   Works alongside Creative Mode and Smart Workshop, and is built to work with
   other mods that hook the same game functions (such as mods loaded through
-  Kiln). Another mod that also changes the main menu's top tabs may conflict.
+  Kiln). Loads through the Ultimate ASI Loader or ShroudForge (tested with
+  ShroudForge 1.8.2). Another mod that also changes the main menu's top tabs may conflict.
 
 UNINSTALLING
-  Delete these from the Scripts folder:
+  Delete these from the Scripts folder (with ShroudForge: delete the
+  mods\SurvivorCraftingAnywhere folder):
     SurvivorCraftingAnywhere.asi
     SurvivorCraftingAnywhere.ini
     SurvivorCraftingAnywhere-last.txt   (remembers the last survivor)
@@ -99,3 +131,4 @@ UNINSTALLING
 
 Credits
   Ultimate ASI Loader by ThirteenAG - required, not included.
+  ShroudForge by bonsaibauer - optional, not included.
