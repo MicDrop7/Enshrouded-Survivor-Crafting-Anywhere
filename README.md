@@ -1,14 +1,22 @@
 # Survivor Crafting Anywhere
 
-**Version 1.0.4** · Ultimate ASI Loader or ShroudForge plugin · Downloads:
-[survivor-crafting-anywhere-1.0.4.zip](survivor-crafting-anywhere-1.0.4.zip) (Ultimate ASI Loader) ·
-[survivor-crafting-anywhere-shroudforge-1.0.4.zip](survivor-crafting-anywhere-shroudforge-1.0.4.zip) (ShroudForge)
-(or from [Releases](https://github.com/MicDrop7/Enshrouded-Survivor-Crafting-Anywhere/releases/tag/v1.0.4)) ·
+**Version 1.0.5** · Ultimate ASI Loader, Kiln or ShroudForge plugin · Downloads:
+[survivor-crafting-anywhere-1.0.5.zip](survivor-crafting-anywhere-1.0.5.zip) (Ultimate ASI Loader) ·
+[survivor-crafting-anywhere-kiln-1.0.5.zip](survivor-crafting-anywhere-kiln-1.0.5.zip) (Kiln) ·
+[survivor-crafting-anywhere-shroudforge-1.0.5.zip](survivor-crafting-anywhere-shroudforge-1.0.5.zip) (ShroudForge)
+(or from [Releases](https://github.com/MicDrop7/Enshrouded-Survivor-Crafting-Anywhere/releases/tag/v1.0.5)) ·
 Older: [1.0.0](survivor-crafting-anywhere-1.0.0.zip)
+
+## What's new in 1.0.5
+
+- Works with Kiln: use the separate `survivor-crafting-anywhere-kiln-1.0.5.zip` (see [With Kiln](#with-kiln)).
+  Client only: the server and other players don't need it.
+- Only one copy of the mod runs per game. If it is installed twice (for example in `Scripts` and in `kiln\native`),
+  the first copy that loads runs and the other writes one line to its log and stays off.
 
 ## What's new in 1.0.4
 
-- Works with the ShroudForge mod loader: use the separate `survivor-crafting-anywhere-shroudforge-1.0.4.zip`
+- Works with the ShroudForge mod loader: use the separate ShroudForge zip
   (see [With ShroudForge](#with-shroudforge)).
 - The log no longer fills up with the same line ("survivor map found") in solo and hosted games. 1.0.3 could write
   about 100,000 lines (8 MB) per run.
@@ -59,6 +67,8 @@ backpack only.
 Put its dll (`dinput8.dll`, or `winmm.dll`) next to `enshrouded.exe`. Many mods use it, so you may already have it:
 check for a `Scripts` folder next to `enshrouded.exe` with other `.asi` files in it.
 
+**Or Kiln** by Frostdev: <https://www.nexusmods.com/enshrouded/mods/301>, with the Kiln download (below).
+
 **Or ShroudForge** by bonsaibauer: <https://github.com/bonsaibauer/shroudforge>, with the ShroudForge download (below).
 
 ## Installation
@@ -73,10 +83,22 @@ check for a `Scripts` folder next to `enshrouded.exe` with other `.asi` files in
 
 Only you need it. The server or host does not need the mod (tested on a dedicated server).
 
+### With Kiln
+
+Extract `survivor-crafting-anywhere-kiln-1.0.5.zip` into the game folder instead, so that you have:
+```
+...\Enshrouded\kiln\native\SurvivorCraftingAnywhere\SurvivorCraftingAnywhere.dll
+...\Enshrouded\kiln\native\SurvivorCraftingAnywhere\native.json
+...\Enshrouded\kiln\native\SurvivorCraftingAnywhere\SurvivorCraftingAnywhere.ini
+```
+`native.json` tells Kiln to load the DLL (client side only). The ini, the log and the remembered survivor are in that
+folder instead of `Scripts`. Kiln's `kiln\state\native.json` then lists `survivor-crafting-anywhere` as `loaded`.
+Tested with Kiln 0.2.0-dev.32.23.
+
 ### With ShroudForge
 
 ShroudForge replaces the Ultimate ASI Loader with its own `dinput8.dll` and `winmm.dll`, so the `Scripts` folder is
-not loaded (renaming the loader does not help). Extract `survivor-crafting-anywhere-shroudforge-1.0.4.zip` into the
+not loaded (renaming the loader does not help). Extract `survivor-crafting-anywhere-shroudforge-1.0.5.zip` into the
 game folder instead, so that you have:
 ```
 ...\Enshrouded\mods\SurvivorCraftingAnywhere\SurvivorCraftingAnywhere.dll
@@ -89,7 +111,8 @@ restart the game. Tested with ShroudForge 1.8.2.
 
 ### Change the key
 
-Open `SurvivorCraftingAnywhere.ini` (in `Scripts`, or `mods\SurvivorCraftingAnywhere` with ShroudForge) with Notepad and change the line `menuKey=F5`, for example to
+Open `SurvivorCraftingAnywhere.ini` (in `Scripts`, `kiln\native\SurvivorCraftingAnywhere` with Kiln, or
+`mods\SurvivorCraftingAnywhere` with ShroudForge) with Notepad and change the line `menuKey=F5`, for example to
 `menuKey=F8`, `menuKey=Insert`, `menuKey=Num7` or `menuKey=Ctrl+K`. The full list of key names is in the file. Pick a
 key the game does not already use. Restart the game after a change.
 
@@ -106,24 +129,26 @@ key the game does not already use. Restart the game after a change.
 
 ## Check it worked
 
-If F5 does nothing, open `survivor-crafting-anywhere.log` next to the ini (`Scripts`, or
-`mods\SurvivorCraftingAnywhere` with ShroudForge; the last 5 runs are kept as
+If F5 does nothing, open `survivor-crafting-anywhere.log` next to the ini (`Scripts`,
+`kiln\native\SurvivorCraftingAnywhere` with Kiln, or `mods\SurvivorCraftingAnywhere` with ShroudForge; the last 5 runs are kept as
 `.1.log` to `.5.log`). The first lines should end with
 `ready (menu key F5, ...)`.
 
 - "NOT fully ready" or "ERROR" lines mean a game update changed something and the mod needs updating.
 - Survivors appear a few seconds after you join a world. Until then F5 does nothing and the log says so.
 - Outside a base, F5 does nothing unless `allowOutsideBase=true` (the log says so too).
+- "another copy of the mod is already running" means it is installed twice: remove one copy.
 
 ## Compatibility
 
 Works alongside Creative Mode and Smart Workshop, and is built to work with other mods that hook the same game
-functions (such as mods loaded through Kiln). Loads through the Ultimate ASI Loader or ShroudForge (tested with
-ShroudForge 1.8.2). Another mod that also changes the main menu's top tabs may conflict.
+functions (such as mods loaded through Kiln). Loads through the Ultimate ASI Loader, Kiln (tested with
+0.2.0-dev.32.23) or ShroudForge (tested with ShroudForge 1.8.2). Another mod that also changes the main menu's top tabs may conflict.
 
 ## Uninstalling
 
-Delete these from the `Scripts` folder (with ShroudForge: delete the `mods\SurvivorCraftingAnywhere` folder):
+Delete these from the `Scripts` folder (with Kiln: delete the `kiln\native\SurvivorCraftingAnywhere` folder; with
+ShroudForge: delete the `mods\SurvivorCraftingAnywhere` folder):
 
 - `SurvivorCraftingAnywhere.asi`
 - `SurvivorCraftingAnywhere.ini`
@@ -134,7 +159,8 @@ The mod changes nothing in your world or character save.
 
 ## Credits
 
-Ultimate ASI Loader by ThirteenAG: required, not included. ShroudForge by bonsaibauer: optional, not included.
+Ultimate ASI Loader by ThirteenAG: required, not included. Kiln by Frostdev and ShroudForge by bonsaibauer: optional,
+not included.
 
 ---
 
